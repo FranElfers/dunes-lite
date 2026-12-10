@@ -42,7 +42,7 @@ export function weeklyLine(r: Reading, used24: number): string {
 
   if (!(days > 0)) return `Restante: ${left.toFixed(1)}% · ${tail}`
 
-  const perDay = `Queda un promedio de ${(left / days).toFixed(1)}%/día · ${tail}`
+  const perDay = `Queda ${(left / days).toFixed(1)}%/día · ${tail}`
 
   return days <= 1 ? `Restante: ${left.toFixed(1)}% · ${perDay}` : perDay
 }
@@ -51,16 +51,27 @@ export const registerWeekly: Register = on => {
   // Serialises store writes so two measures in a row don't overwrite each other.
   let queue: Promise<void> = Promise.resolve()
 
+  // Last weekly text, so a context-only measure keeps showing it.
+  let weekly: string | undefined
+
   on('session.measure', ($, e, next) => {
     const r = e.rateLimits.map(l => weekOf(l, Date.now())).find(x => x !== undefined)
+    const tokens = e.context.tokens
+    const show = () => {
+      const ctx = tokens === undefined ? undefined : `Contexto: ${Math.round(tokens / 1000)}k`
+      $.ui.status([weekly, ctx].filter(x => x !== undefined).join(' · ') || undefined)
+    }
 
-    if (r !== undefined) {
+    if (r === undefined) {
+      show()
+    } else {
       queue = queue
         .then(async () => {
           const stored = await $.store.get(KEY)
           const history = record(Array.isArray(stored) ? (stored as Reading[]) : [], r)
           await $.store.set(KEY, history)
-          $.ui.status(weeklyLine(r, used24h(history, r)))
+          weekly = weeklyLine(r, used24h(history, r))
+          show()
         })
         .catch(err => {
           $.ui.toast(`weekly: ${String(err)}`)
