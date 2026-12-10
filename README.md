@@ -4,7 +4,8 @@ A theme for the Claude desktop and mobile apps: dithered sand dunes under a terr
 
 - `/dunes` turns the theme on, `/dunes off` turns it off. The choice is remembered across sessions.
 - `/custom-theme` replaces it; run `/dunes` to bring it back.
-- Under the prompt: the average % of the weekly limit left per day and the % used in the last 24 h.
+- Under the prompt: the % of the weekly limit left per day, the % used in the last 24 h, and the context used in thousands of tokens.
+
 ## Install
 
 At the prompt of a terminal session:
@@ -22,6 +23,15 @@ claude plugin install dunes-lite --marketplace FranElfers/dunes-lite
 ```
 
 In the desktop app: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `FranElfers/dunes-lite`, then **Add plugin**.
+
+## Update
+
+When a new version is out:
+
+- Terminal: run `/plugin`, pick `dunes-lite`, choose **Update**, then start a new session.
+- Desktop app: restart the app (it only re-reads marketplaces on startup), open **Plugins**, press **Update** on `dunes-lite`, then open a new session.
+
+From a shell: `claude plugin update dunes-lite`.
 
 ## Changing the scene
 
