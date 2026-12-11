@@ -1,12 +1,10 @@
 import type { Register, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
-import { SCENE } from './scene.js'
 import { registerWeekly } from './weekly-limit.js'
 
-// Dithered dunes look as a still SVG scene (made by ../gen-dunes.mjs): no animation, and glass with
-// no blur, so the panels show the dunes without the cost of a blur. Day and night halves: the app
-// picks one by its light/dark mode, and the scene by prefers-color-scheme. Applied at session.start.
+// Colors only: no backdrop image, scene or glass effect. Day and night halves: the app picks one
+// by its light/dark mode. Applied at session.start.
 const { theme, problems } = makeColors({
   label: 'Dunes lite',
   roles: { accent: '#c95a3f', danger: '#a8322b', success: '#5e7a3a', warning: '#a8741a', pro: '#7a5578' },
@@ -37,7 +35,7 @@ const { theme, problems } = makeColors({
   },
 })
 
-const LOOK: ThemeSetArgs = { colors: theme, backdrop: { scene: 'dunes', glass: { blur: 0, opacity: 0.8 } } }
+const LOOK: ThemeSetArgs = { colors: theme }
 
 export const register: Register = (on, options) => {
   registerWeekly(on, options)
@@ -72,15 +70,5 @@ export const register: Register = (on, options) => {
     const set = await $.theme.set(LOOK)
 
     return { text: set.isDrawn ? 'Dunes lite on.' : `Dunes lite set, not drawn: ${set.reason}` }
-  })
-
-  on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
-    if ((e.surface !== 'desktop' && e.surface !== 'mobile') || e.props.scene !== 'dunes') {
-      return next(e)
-    }
-
-    const { Svg } = $.ui.resolve(e)
-
-    return <Svg source={SCENE} alt="Dithered sand dunes under a terracotta sun" />
   })
 }

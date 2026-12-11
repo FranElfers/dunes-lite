@@ -1,6 +1,6 @@
 # dunes-lite
 
-A theme for the Claude desktop and mobile apps: dithered sand dunes under a terracotta sun. It has a day and a night version and follows the app's light or dark mode on its own. The scene is still (no animation) and the panels use glass with no blur, so it stays fast.
+A theme for the Claude desktop and mobile apps: terracotta and sand colors. It has a day and a night version and follows the app's light or dark mode on its own. Colors only: no images, scene or effects.
 
 - `/dunes` turns the theme on, `/dunes off` turns it off. The choice is remembered across sessions.
 - `/custom-theme` replaces it; run `/dunes` to bring it back.
@@ -32,13 +32,3 @@ When a new version is out:
 - Desktop app: restart the app (it only re-reads marketplaces on startup), open **Plugins**, press **Update** on `dunes-lite`, then open a new session.
 
 From a shell: `claude plugin update dunes-lite`.
-
-## Changing the scene
-
-The scene is generated: edit `gen-dunes.mjs`, then run
-
-```bash
-node gen-dunes.mjs dunes.png hooks/scene.ts
-```
-
-It writes `hooks/scene.ts` (the SVG the theme draws, with both palettes) plus a day and a night PNG preview.
